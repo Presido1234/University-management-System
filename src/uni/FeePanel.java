@@ -43,6 +43,7 @@ public class FeePanel extends ModulePanel {
             action("Delete", true, e -> deletePayment());
         } else {
             action("Pay Fee", false, e -> payOwnFee());
+            action("Print Receipt", false, e -> printReceipt());
         }
         refresh();
     }
@@ -289,6 +290,78 @@ public class FeePanel extends ModulePanel {
         } catch (SQLException e) {
             UiFactory.error(this, "Could not delete payment: " + e.getMessage());
         }
+    }
+
+    /** Prints a printable receipt for the selected payment (students print their own payments). */
+    private void printReceipt() {
+        int row = selectedRow();
+        if (row < 0) {
+            return;
+        }
+        String id = String.valueOf(model.getValueAt(row, 0));
+        String sid = String.valueOf(model.getValueAt(row, 1));
+        String sname = String.valueOf(model.getValueAt(row, 2));
+        int level = parseInt(String.valueOf(model.getValueAt(row, 3)));
+        String amount = String.valueOf(model.getValueAt(row, 4));
+        String date = String.valueOf(model.getValueAt(row, 5));
+        String receiptNo = String.valueOf(model.getValueAt(row, 6));
+        String method = String.valueOf(model.getValueAt(row, 7));
+        String receivedBy = recordedBy(id);
+
+        boolean printed = false;
+        String printError = null;
+        try {
+            printed = ReceiptPrinter.print(this, receiptNo, sid, sname, level, amount,
+                    method, date, receivedBy);
+        } catch (java.awt.print.PrinterException ex) {
+            printError = ex.getMessage();
+        }
+
+        java.nio.file.Path pdf = null;
+        String pdfError = null;
+        try {
+            String safeName = receiptNo.replaceAll("[^A-Za-z0-9-_]", "");
+            if (safeName.isEmpty() || safeName.equals("-")) {
+                safeName = "receipt-" + id;
+            }
+            pdf = PdfDocuments.writeReceipt("Receipt-" + safeName + ".pdf", receiptNo, sid,
+                    sname, level, amount, method, date, receivedBy);
+        } catch (Exception ex) {
+            pdfError = ex.getMessage();
+        }
+
+        StringBuilder message = new StringBuilder();
+        if (printed) {
+            message.append("Receipt sent to printer.");
+        } else if (printError != null) {
+            message.append("Could not print receipt: ").append(printError);
+        } else {
+            message.append("Printing cancelled.");
+        }
+        if (pdf != null) {
+            message.append("\nPDF copy saved to:\n").append(pdf);
+        } else if (pdfError != null) {
+            message.append("\nCould not save PDF copy: ").append(pdfError);
+        }
+        UiFactory.info(this, message.toString());
+    }
+
+    /** Looks up who recorded a payment; returns "-" when unknown. */
+    private String recordedBy(String id) {
+        try (Connection conn = DBConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement("SELECT recorded_by FROM fee WHERE id=?")) {
+            ps.setInt(1, Integer.parseInt(id));
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String value = rs.getString(1);
+                    if (value != null && !value.trim().isEmpty()) {
+                        return value;
+                    }
+                }
+            }
+        } catch (SQLException | NumberFormatException ignored) {
+        }
+        return "-";
     }
 
     private int studentLevel() {

@@ -1,0 +1,335 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 15 0 R /F1B 16 0 R /F2 17 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3526 >>
+stream
+BT
+/F1B 18.0 Tf 1 0 0 1 56.00 786.00 Tm (University Management System - Admin Database Query Guide) Tj
+0.7 0.7 0.7 RG 0.5 w 56.00 762.00 m 539.00 762.00 l S 0 0 0 RG
+/F1B 16.0 Tf 1 0 0 1 56.00 738.00 Tm (University Management System - Admin Database Query Guide) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 711.00 Tm (This guide shows SQL queries an administrator can run against the university database to) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 697.00 Tm (retrieve information. All queries assume you are connected to the university database:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 674.00 Tm (USE university;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 641.00 Tm (1. Admin / Login Accounts) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 617.00 Tm (List all admin users:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 601.00 Tm (SELECT username, email, role, linked_id, dept_code) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 589.00 Tm (FROM login) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 577.00 Tm (WHERE role = 'admin';) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 552.00 Tm (List all users by role:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 536.00 Tm (SELECT username, email, role, linked_id, dept_code) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 524.00 Tm (FROM login) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 512.00 Tm (ORDER BY role, username;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 487.00 Tm (Find a user's role:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 471.00 Tm (SELECT username, role, email) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 459.00 Tm (FROM login) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 447.00 Tm (WHERE username = 'admin';) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 414.00 Tm (2. Students \(stureg\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 390.00 Tm (List all active students:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 374.00 Tm (SELECT sid, sname, dob, dept, email, level, cgpa, status) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 362.00 Tm (FROM stureg) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 350.00 Tm (WHERE status = 'active') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 338.00 Tm (ORDER BY sid;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 313.00 Tm (Find a specific student:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 297.00 Tm (SELECT sid, sname, dob, dept, email, level, cgpa, status) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 285.00 Tm (FROM stureg) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 273.00 Tm (WHERE sid = 'STU001';) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 248.00 Tm (Count students per department:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 232.00 Tm (SELECT dept, COUNT\(*\) AS student_count) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 220.00 Tm (FROM stureg) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 208.00 Tm (GROUP BY dept) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 196.00 Tm (ORDER BY student_count DESC;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 171.00 Tm (Students by level:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 155.00 Tm (SELECT level, COUNT\(*\) AS student_count) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 143.00 Tm (FROM stureg) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 131.00 Tm (GROUP BY level) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 119.00 Tm (ORDER BY level;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 86.00 Tm (3. Sessions & Semesters \(academic_session, academic_semester\)) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 15 0 R /F1B 16 0 R /F2 17 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3907 >>
+stream
+BT
+/F1 10.5 Tf 1 0 0 1 56.00 786.00 Tm (List all academic sessions:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 770.00 Tm (SELECT code, start_date, end_date, is_current) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 758.00 Tm (FROM academic_session) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 746.00 Tm (ORDER BY code DESC;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 721.00 Tm (Get the current session:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 705.00 Tm (SELECT code) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 693.00 Tm (FROM academic_session) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 681.00 Tm (WHERE is_current = 1) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 669.00 Tm (ORDER BY code DESC) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 657.00 Tm (LIMIT 1;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 632.00 Tm (List semesters for a session:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 616.00 Tm (SELECT session_code, semester, start_date, end_date, is_current, registration_open) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 604.00 Tm (FROM academic_semester) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 592.00 Tm (WHERE session_code = '2025/2026') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 580.00 Tm (ORDER BY semester;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 555.00 Tm (Get current semester:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 539.00 Tm (SELECT session_code, semester) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 527.00 Tm (FROM academic_semester) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 515.00 Tm (WHERE is_current = 1) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 503.00 Tm (LIMIT 1;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 478.00 Tm (Check if registration is open for a session/semester:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 462.00 Tm (SELECT registration_open) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 450.00 Tm (FROM academic_semester) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 438.00 Tm (WHERE session_code = '2025/2026' AND semester = 1;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 405.00 Tm (4. Courses \(course\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 381.00 Tm (List all courses:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 365.00 Tm (SELECT ccode, cname, cteacher, level, units, dept_code, semester, lecturer_tid, allocat) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 353.00 Tm (ion_status) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 341.00 Tm (FROM course) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 329.00 Tm (ORDER BY level, ccode;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 304.00 Tm (Courses by department:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 288.00 Tm (SELECT ccode, cname, level, units, semester) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 276.00 Tm (FROM course) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 264.00 Tm (WHERE dept_code = 'CSC') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 252.00 Tm (ORDER BY level, semester;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 227.00 Tm (Courses by level:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 211.00 Tm (SELECT ccode, cname, units, dept_code, semester) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 199.00 Tm (FROM course) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 187.00 Tm (WHERE level = 100) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 175.00 Tm (ORDER BY ccode;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 150.00 Tm (Unallocated courses:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 134.00 Tm (SELECT ccode, cname, dept_code) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 122.00 Tm (FROM course) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 110.00 Tm (WHERE allocation_status != 'approved' OR lecturer_tid IS NULL;) Tj 0 0 0 rg
+ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 15 0 R /F1B 16 0 R /F2 17 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4540 >>
+stream
+BT
+/F1B 13.0 Tf 1 0 0 1 56.00 786.00 Tm (5. Departments & Faculties \(department, faculty, programme\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 762.00 Tm (List departments with their faculty:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 746.00 Tm (SELECT d.dcode, d.dname, d.capacity, f.fname AS faculty) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 734.00 Tm (FROM department d) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 722.00 Tm (LEFT JOIN faculty f ON d.faculty_code = f.fcode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 710.00 Tm (ORDER BY d.dcode;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 685.00 Tm (List programmes:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 669.00 Tm (SELECT p.pcode, p.pname, p.duration, f.fname AS faculty, d.dname AS department) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 657.00 Tm (FROM programme p) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 645.00 Tm (LEFT JOIN faculty f ON p.fcode = f.fcode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 633.00 Tm (LEFT JOIN department d ON p.dcode = d.dcode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 621.00 Tm (ORDER BY p.pcode;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 588.00 Tm (6. Course Registrations \(course_registration\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 564.00 Tm (List pending registrations awaiting approval:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 548.00 Tm (SELECT id, sid, ccode, session_code, semester, status, approved_by, registered_at) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 536.00 Tm (FROM course_registration) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 524.00 Tm (WHERE status = 'pending') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 512.00 Tm (ORDER BY registered_at;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 487.00 Tm (Registrations for a student:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 471.00 Tm (SELECT cr.id, cr.ccode, c.cname, cr.session_code, cr.semester, cr.status, cr.units) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 459.00 Tm (FROM course_registration cr) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 447.00 Tm (JOIN course c ON cr.ccode = c.ccode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 435.00 Tm (WHERE cr.sid = 'STU001') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 423.00 Tm (ORDER BY cr.session_code, cr.semester;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 398.00 Tm (Count registrations per course:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 382.00 Tm (SELECT c.ccode, c.cname, COUNT\(cr.id\) AS registered_count) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 370.00 Tm (FROM course c) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 358.00 Tm (LEFT JOIN course_registration cr ON c.ccode = cr.ccode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 346.00 Tm (GROUP BY c.ccode, c.cname) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 334.00 Tm (ORDER BY registered_count DESC;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 301.00 Tm (7. Results \(result\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 277.00 Tm (List all results for a student:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 261.00 Tm (SELECT r.ccode, c.cname, r.session_code, r.semester, r.ca_score, r.exam_score,) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 249.00 Tm (       r.total, r.grade, r.grade_point, r.status) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 237.00 Tm (FROM result r) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 225.00 Tm (JOIN course c ON r.ccode = c.ccode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 213.00 Tm (WHERE r.sid = 'STU001') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 201.00 Tm (ORDER BY r.session_code, r.semester, r.ccode;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 176.00 Tm (Results awaiting publication \(draft\):) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 160.00 Tm (SELECT r.id, r.sid, r.ccode, c.cname, r.session_code, r.semester, r.total, r.grade, r.s) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 148.00 Tm (tatus) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 136.00 Tm (FROM result r) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 124.00 Tm (JOIN course c ON r.ccode = c.ccode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 112.00 Tm (WHERE r.status = 'draft') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 100.00 Tm (ORDER BY r.submitted_at;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 75.00 Tm (Published results per session/semester:) Tj
+ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 15 0 R /F1B 16 0 R /F2 17 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4324 >>
+stream
+BT
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 786.00 Tm (SELECT r.sid, st.sname, r.ccode, c.cname, r.total, r.grade, r.grade_point) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 774.00 Tm (FROM result r) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 762.00 Tm (JOIN stureg st ON r.sid = st.sid) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 750.00 Tm (JOIN course c ON r.ccode = c.ccode) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 738.00 Tm (WHERE r.session_code = '2025/2026' AND r.semester = 1 AND r.status = 'published') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 726.00 Tm (ORDER BY r.sid, r.ccode;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 701.00 Tm (Compute a student's semester GPA \(mirrors Results.semesterGPA\):) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 685.00 Tm (SELECT ROUND\(SUM\(r.grade_point * r.units\) / NULLIF\(SUM\(r.units\), 0\), 2\) AS semester_gpa) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 673.00 Tm (FROM result r) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 661.00 Tm (WHERE r.sid = 'STU001') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 649.00 Tm (  AND r.session_code = '2025/2026') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 637.00 Tm (  AND r.semester = 1) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 625.00 Tm (  AND r.status = 'published';) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 600.00 Tm (Compute a student's CGPA \(mirrors Results.cgpa\):) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 584.00 Tm (SELECT ROUND\(SUM\(r.grade_point * r.units\) / NULLIF\(SUM\(r.units\), 0\), 2\) AS cgpa) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 572.00 Tm (FROM result r) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 560.00 Tm (WHERE r.sid = 'STU001') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 548.00 Tm (  AND r.status = 'published';) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 515.00 Tm (8. Staff \(staff\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 491.00 Tm (List all staff:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 475.00 Tm (SELECT tid, tname, qualification, department, dept_code, email, is_hod) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 463.00 Tm (FROM staff) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 451.00 Tm (ORDER BY department, tname;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 426.00 Tm (List Heads of Department:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 410.00 Tm (SELECT tid, tname, department, email) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 398.00 Tm (FROM staff) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 386.00 Tm (WHERE is_hod = 1;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 361.00 Tm (Staff by department:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 345.00 Tm (SELECT department, COUNT\(*\) AS staff_count) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 333.00 Tm (FROM staff) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 321.00 Tm (GROUP BY department) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 309.00 Tm (ORDER BY staff_count DESC;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 276.00 Tm (9. Fees \(fee, level_fee\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 252.00 Tm (List fee payments:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 236.00 Tm (SELECT id, sid, sname, amount, `date`, level, receipt_no, payment_method, recorded_by) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 224.00 Tm (FROM fee) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 212.00 Tm (ORDER BY `date` DESC;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 187.00 Tm (Fee payments for a student:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 171.00 Tm (SELECT id, amount, `date`, receipt_no, payment_method) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 159.00 Tm (FROM fee) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 147.00 Tm (WHERE sid = 'STU001') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 135.00 Tm (ORDER BY `date` DESC;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 110.00 Tm (Level fee structure:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 94.00 Tm (SELECT level, amount, description) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 82.00 Tm (FROM level_fee) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 70.00 Tm (ORDER BY level;) Tj 0 0 0 rg
+ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 15 0 R /F1B 16 0 R /F2 17 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 4177 >>
+stream
+BT
+/F1B 13.0 Tf 1 0 0 1 56.00 786.00 Tm (10. Attendance \(attendance\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 762.00 Tm (Attendance for a student in a course:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 746.00 Tm (SELECT class_date, status, recorded_by, recorded_at) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 734.00 Tm (FROM attendance) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 722.00 Tm (WHERE sid = 'STU001' AND ccode = 'CSC101') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 710.00 Tm (ORDER BY class_date;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 685.00 Tm (Attendance summary per course:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 669.00 Tm (SELECT ccode, class_date,) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 657.00 Tm (       SUM\(CASE WHEN status = 'present' THEN 1 ELSE 0 END\) AS present,) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 645.00 Tm (       SUM\(CASE WHEN status = 'absent' THEN 1 ELSE 0 END\) AS absent) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 633.00 Tm (FROM attendance) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 621.00 Tm (GROUP BY ccode, class_date) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 609.00 Tm (ORDER BY ccode, class_date;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 576.00 Tm (11. Announcements \(announcement\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 552.00 Tm (List all announcements:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 536.00 Tm (SELECT id, title, body, audience_type, audience_value, created_by, created_at) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 524.00 Tm (FROM announcement) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 512.00 Tm (ORDER BY created_at DESC;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 487.00 Tm (Announcements for all users:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 471.00 Tm (SELECT title, body, created_at) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 459.00 Tm (FROM announcement) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 447.00 Tm (WHERE audience_type = 'all') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 435.00 Tm (ORDER BY created_at DESC;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 402.00 Tm (12. Audit Log \(audit_log\)) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 378.00 Tm (Recent audit entries:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 362.00 Tm (SELECT id, actor, role, action, entity, entity_id, details, created_at) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 350.00 Tm (FROM audit_log) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 338.00 Tm (ORDER BY created_at DESC) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 326.00 Tm (LIMIT 100;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 301.00 Tm (Audit by actor:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 285.00 Tm (SELECT action, entity, entity_id, created_at) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 273.00 Tm (FROM audit_log) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 261.00 Tm (WHERE actor = 'admin') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 249.00 Tm (ORDER BY created_at DESC;) Tj 0 0 0 rg
+/F1B 13.0 Tf 1 0 0 1 56.00 216.00 Tm (13. Useful Admin Summary Queries) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 192.00 Tm (Dashboard counts:) Tj
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 176.00 Tm (SELECT) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 164.00 Tm (  \(SELECT COUNT\(*\) FROM stureg WHERE status='active'\) AS active_students,) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 152.00 Tm (  \(SELECT COUNT\(*\) FROM staff\) AS staff_count,) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 140.00 Tm (  \(SELECT COUNT\(*\) FROM course\) AS total_courses,) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 128.00 Tm (  \(SELECT COUNT\(*\) FROM course_registration WHERE status='pending'\) AS pending_registra) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 116.00 Tm (tions,) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 104.00 Tm (  \(SELECT COUNT\(*\) FROM result WHERE status='draft'\) AS draft_results;) Tj 0 0 0 rg
+/F1 10.5 Tf 1 0 0 1 56.00 79.00 Tm (Students with CGPA below a threshold:) Tj
+ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 15 0 R /F1B 16 0 R /F2 17 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 702 >>
+stream
+BT
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 786.00 Tm (SELECT sid, sname, dept, level, cgpa) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 774.00 Tm (FROM stureg) Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 762.00 Tm (WHERE cgpa < 1.0 AND status = 'active') Tj 0 0 0 rg
+0.45 0.45 0.45 rg /F2 9.0 Tf 1 0 0 1 60.00 750.00 Tm (ORDER BY cgpa;) Tj 0 0 0 rg
+0.7 0.7 0.7 RG 0.5 w 56.00 725.00 m 539.00 725.00 l S 0 0 0 RG
+/F1B 11.5 Tf 1 0 0 1 56.00 702.00 Tm (Connection Info) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 685.00 Tm (    - Database name: university) Tj
+/F1 10.5 Tf 1 0 0 1 56.00 671.00 Tm (    - Default admin account: admin / admin \(password upgraded to BCrypt on first login\)) Tj
+ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+16 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+17 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000147 00000 n 
+0000000297 00000 n 
+0000003875 00000 n 
+0000004025 00000 n 
+0000007984 00000 n 
+0000008134 00000 n 
+0000012726 00000 n 
+0000012877 00000 n 
+0000017254 00000 n 
+0000017406 00000 n 
+0000021636 00000 n 
+0000021788 00000 n 
+0000022542 00000 n 
+0000022640 00000 n 
+0000022743 00000 n 
+trailer
+<< /Size 19 /Root 1 0 R >>
+startxref
+22839
+%%EOF
